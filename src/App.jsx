@@ -5,6 +5,7 @@ import ArchitectureVisualizer from './pages/ArchitectureVisualizer';
 import DeepDive from './pages/DeepDive';
 import AIWorkflow from './pages/AIWorkflow';
 import Writing from './pages/Writing';
+import ThinkingPartner from './pages/ThinkingPartner';
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/architecture" element={<ArchitectureVisualizer />} />
         <Route path="/deep-dive" element={<DeepDive />} />
         <Route path="/ai-workflow" element={<AIWorkflow />} />
+        <Route path="/thinking-partner" element={<ThinkingPartner />} />
         <Route path="/writing" element={<Writing />} />
       </Route>
     </Routes>

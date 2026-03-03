@@ -29,6 +29,15 @@ const projects = [
     accent: '#fef3c7',
   },
   {
+    id: 'thinking-partner',
+    path: '/thinking-partner',
+    title: 'Thinking Partner — Cognitive Architecture Demo',
+    description: 'Interactive reasoning system with visible cognitive layers, confidence calibration, Socratic follow-ups, and sound feedback. Type a question and watch it think.',
+    tags: ['Cognitive Architecture', 'Socratic Inquiry', 'Semantic Reasoning'],
+    color: '#6366f1',
+    accent: '#e0e7ff',
+  },
+  {
     id: 'writing',
     path: '/writing',
     title: 'The Useful Villains Nobody Thanks',

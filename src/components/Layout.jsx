@@ -5,6 +5,7 @@ const navItems = [
   { path: '/architecture', label: 'Architecture' },
   { path: '/deep-dive', label: 'Deep Dive' },
   { path: '/ai-workflow', label: 'AI Workflow' },
+  { path: '/thinking-partner', label: 'Thinking Partner' },
   { path: '/writing', label: 'Writing' },
 ];
 
@@ -38,7 +39,7 @@ export default function Layout() {
             letterSpacing: -0.3,
             fontFamily: "'DM Mono', monospace",
           }}>
-            JL
+            JT
           </NavLink>
 
           <div style={{ display: 'flex', gap: 4 }}>

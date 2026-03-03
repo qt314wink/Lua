@@ -14,7 +14,8 @@ A portfolio website showcasing AI + UX systems design work. Built with React + V
 2. **Architecture Visualizer** (`/architecture`) - Interactive e-commerce system diagram with priority filtering and component deep-dives
 3. **Deep Dive** (`/deep-dive`) - Database schema explorer, checkout flow walkthrough, scaling roadmap, security checklist
 4. **AI Workflow** (`/ai-workflow`) - Narrative-governed AI workflow prototype with input classification, behavioral sliders, and output quality dashboard
-5. **Writing** (`/writing`) - "The Useful Villains Nobody Thanks" essay
+5. **Thinking Partner** (`/thinking-partner`) - Cognitive architecture demo with 4 reasoning layers (Context/Analysis/Challenge/Synthesis), animated text, confidence rings, Web Audio API sound effects, Socratic follow-up questions, and input classification (team/career/product/default scenarios)
+6. **Writing** (`/writing`) - "The Useful Villains Nobody Thanks" essay
 
 ## Project Structure
 ```
@@ -29,6 +30,7 @@ src/
     ArchitectureVisualizer.jsx - Interactive architecture diagram
     DeepDive.jsx    - Technical reference (schema, checkout, scaling, security)
     AIWorkflow.jsx  - AI workflow prototype
+    ThinkingPartner.jsx - Cognitive architecture + Socratic inquiry demo
     Writing.jsx     - Essay page
 ```
 
