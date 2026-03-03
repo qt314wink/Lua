@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 
 const cognitiveLayerMeta = {
-  context: { label: "Context", color: "#6366f1", description: "Understanding the problem space" },
-  analysis: { label: "Analysis", color: "#0ea5e9", description: "Breaking down components and relationships" },
-  challenge: { label: "Challenge", color: "#f59e0b", description: "Testing assumptions and finding blind spots" },
-  synthesis: { label: "Synthesis", color: "#10b981", description: "Integrating insights into actionable understanding" },
+  context: { label: "Context", color: "#6366f1", description: "What you said vs. what you meant" },
+  analysis: { label: "Analysis", color: "#0ea5e9", description: "Following the incentives, not the narrative" },
+  challenge: { label: "Challenge", color: "#f59e0b", description: "The version where you're the blind spot" },
+  synthesis: { label: "Synthesis", color: "#10b981", description: "Holding the tension without collapsing it" },
 };
 
 const cognitiveLayerOrder = ["context", "analysis", "challenge", "synthesis"];
@@ -14,180 +14,180 @@ const scenarios = {
     layers: {
       context: {
         thoughts: [
-          "Identifying the domain and scope of this inquiry...",
-          "Mapping adjacent knowledge areas that may be relevant...",
-          "Checking for implicit assumptions in the framing...",
+          "Reading the question you typed, but also the question underneath the question...",
+          "Checking which parts of the framing protect you from an answer you already suspect...",
+          "Mapping what you chose to include vs. what you left out -- the omission is the tell...",
         ],
-        insight: "Every question carries hidden assumptions about what counts as an answer. The framing shapes the solution space more than the facts do.",
-        confidence: 82,
+        insight: "You already know something about this. The fact that you're asking means the knowing isn't the problem -- it's that the knowing is inconvenient. Most questions aren't requests for information. They're requests for permission to act on information you already have but wish you didn't.",
+        confidence: 71,
       },
       analysis: {
         thoughts: [
-          "Decomposing into structural components...",
-          "Tracing causal relationships between factors...",
-          "Identifying which variables are controllable vs. environmental...",
+          "Separating the thing you said from the thing you meant from the thing you're avoiding...",
+          "Tracing which part of this is fear dressed up as 'being reasonable'...",
+          "Checking whether your constraints are real or just familiar...",
         ],
-        insight: "The key leverage point isn't where most people look. It's at the constraint boundary -- where assumptions about what's fixed meet evidence about what's actually flexible.",
-        confidence: 74,
+        insight: "Here's what's funny: you framed this as a thinking problem, but your body already solved it. You're not stuck because you can't figure it out. You're stuck because figuring it out means you'd have to do something about it, and the doing is the part that costs.",
+        confidence: 64,
       },
       challenge: {
         thoughts: [
-          "Stress-testing the dominant interpretation...",
-          "Searching for contradicting evidence or perspectives...",
-          "Asking: what would need to be true for this to be wrong?",
+          "Testing the story you told yourself against the story you'd tell someone you trust at 2am...",
+          "Looking for the version of this where you're not the protagonist but the obstacle...",
+          "Checking: is this a problem to solve or a tension to hold? Not everything resolves.",
         ],
-        insight: "The strongest objection isn't from critics -- it's from the scenario where all current evidence is correct but the conclusion still doesn't follow. That gap is where real learning happens.",
-        confidence: 68,
+        insight: "The part of you that's irritated right now? That's the useful part. Irritation is the immune response of a belief system that just detected a foreign body. Don't suppress it -- follow it. It's pointing at the exact thing you've been stepping around. The discomfort isn't a bug. It's the signal you came here to find.",
+        confidence: 59,
       },
       synthesis: {
         thoughts: [
-          "Integrating findings across all analysis layers...",
-          "Checking for internal coherence and contradiction...",
-          "Formulating actionable understanding with calibrated confidence...",
+          "Refusing to collapse this into a clean answer because the mess IS the answer...",
+          "Holding the tension between what you want to be true and what keeps showing up...",
+          "Noting what can't be falsified here -- and what that unfalsifiability is protecting...",
         ],
-        insight: "The answer isn't a single conclusion. It's a structured view: what we know firmly, what we infer with moderate confidence, and what remains genuinely open. That map is more useful than any single answer.",
-        confidence: 78,
+        insight: "You don't need a better answer. You need a higher tolerance for the answer you've got. The paradox isn't a flaw in your reasoning -- it's the shape of the actual situation. Some things are genuinely both true at once. The skill isn't resolving the contradiction. It's building a self that can hold contradictions without needing to pick a side or leave the room.",
+        confidence: 73,
       },
     },
     socraticQuestions: [
-      "What outcome would make you feel this was resolved? That tells us what 'solved' actually means to you.",
-      "Which part of this problem have you already tried to address? The history of attempts is itself diagnostic.",
-      "If you had to explain this to someone with zero context, what would you leave out? What you omit reveals what you assume.",
+      "What's the version of this problem where you're the one causing it? Not because you are -- but because that version is the only one where you have any power.",
+      "You've described what you think about this. What do you feel about it? And before you answer -- notice whether you just translated the feeling back into a thought.",
+      "If the answer turned out to be something you'd be embarrassed to admit, would you still want it? That hesitation is worth more than any analysis.",
     ],
   },
   "team": {
     layers: {
       context: {
         thoughts: [
-          "Identifying team dynamics as a complex adaptive system...",
-          "Mapping formal structure against actual information flow...",
-          "Checking for systemic vs. interpersonal factors...",
+          "Noticing you described people, not incentives. That's the first tell...",
+          "Mapping what gets rewarded vs. what gets said at all-hands. Those are never the same list...",
+          "Checking whether 'the team problem' is actually 'my problem with the team'...",
         ],
-        insight: "Most team problems presented as personality conflicts are actually structural misalignments -- incentives pointing in different directions, or accountability gaps where nobody owns the outcome.",
-        confidence: 85,
+        insight: "You called it a team problem. But here's the thing about team problems: everyone on the team also thinks it's a team problem, and every single one of them means a different team. The person you're frustrated with? They have an equally coherent story where you're the difficult one. Neither of you is wrong. That's what makes it structural, not personal.",
+        confidence: 77,
       },
       analysis: {
         thoughts: [
-          "Separating communication failures from alignment failures...",
-          "Tracing where decisions actually get made vs. where they're supposed to...",
-          "Identifying feedback loops -- both reinforcing and balancing...",
+          "Tracing the incentive architecture -- people aren't broken, their reward functions are...",
+          "Checking whether 'poor communication' is doing all the work of a real diagnosis...",
+          "Mapping who can't afford to be honest and why...",
         ],
-        insight: "The team doesn't have a communication problem. It has an incentive architecture problem. People are communicating perfectly -- they're just optimizing for different things.",
-        confidence: 79,
+        insight: "Everyone says the problem is communication. It's never communication. 'Communication problem' is the polite fiction teams use when the real issue is that being honest would cost someone something. People aren't failing to communicate. They're communicating exactly what's safe to communicate, and that list is shorter than anyone admits. The silence is the message.",
+        confidence: 72,
       },
       challenge: {
         thoughts: [
-          "Testing whether the 'problem person' is actually a symptom carrier...",
-          "Examining: does the official process actually work for edge cases?...",
-          "Checking for survivorship bias in who speaks up vs. who has already left...",
+          "Testing: what if the 'difficult person' is the only one not performing?...",
+          "Examining who benefits from the current dysfunction -- dysfunction always has beneficiaries...",
+          "Checking whether your frustration is about their behavior or your need for them to agree...",
         ],
-        insight: "The person creating friction may be the only one accurately reporting ground truth. Removing them doesn't solve the problem -- it removes the diagnostic signal.",
-        confidence: 72,
+        insight: "Let's sit with an uncomfortable one: what if the person you find most difficult is the only one telling you the truth? Not nicely. Not tactfully. Maybe badly. But accurately. Teams punish honesty all the time and then wonder why nobody speaks up. You might be looking at someone whose only crime is a low tolerance for the performance everyone else agreed to.",
+        confidence: 63,
       },
       synthesis: {
         thoughts: [
-          "Mapping intervention points by feasibility and impact...",
-          "Checking for second-order effects of proposed changes...",
-          "Calibrating recommendations against actual organizational capacity for change...",
+          "Refusing to recommend 'better communication' because that's not a plan, it's a wish...",
+          "Holding the tension: you want the team to change but you might be what the team is adapting to...",
+          "Looking for what's actually movable vs. what you've been pushing on because it feels productive...",
         ],
-        insight: "Three moves matter: clarify who owns which decision, make the real workflow visible, and create a safe channel for the signals currently being transmitted through conflict. Structure before culture.",
-        confidence: 81,
+        insight: "You don't have a people problem. You have a system that makes certain behaviors rational. Fix the system and the people will look like different people. Or -- and this is the part nobody wants to hear -- you're part of the system too. The way you're describing this situation is itself a data point about why the situation exists. That's not an attack. It's an invitation to be curious about your own role in the pattern you're trying to change.",
+        confidence: 69,
       },
     },
     socraticQuestions: [
-      "When was the last time this team worked well? What was structurally different then?",
-      "If you removed the person you think is the problem, would the underlying tension actually resolve?",
-      "What's the one thing nobody on this team says out loud but everyone knows?",
+      "Describe the problem person's perspective as generously as you can -- like you're their defense attorney. Where did you get stuck? That's where your blind spot lives.",
+      "What would this team do differently if nobody was watching and there were no consequences? The gap between that answer and today is the measure of how much performance tax everyone is paying.",
+      "You want the team to be more honest. Are you being honest right now? What's the thing you haven't said to them that you just said to a text box?",
     ],
   },
   "career": {
     layers: {
       context: {
         thoughts: [
-          "Distinguishing between dissatisfaction with role vs. environment vs. trajectory...",
-          "Mapping stated goals against revealed preferences (what you actually do vs. say)...",
-          "Checking for external pressure disguised as internal motivation...",
+          "Noticing you framed this as a decision, but decisions imply options. Let's check if you actually have options or just the fear of admitting you've already chosen...",
+          "Separating what you want from what you think you should want -- those two have different landlords...",
+          "Checking whose voice is actually doing the talking when you say 'I should'...",
         ],
-        insight: "Career decisions feel like they're about choosing the right path. They're actually about understanding which constraints you're willing to accept and which ones are slowly eroding you.",
-        confidence: 86,
+        insight: "You said career, but you meant identity. Nobody lies awake at 3am thinking about job titles. They lie awake thinking: am I wasting the only life I get? Is this who I am or who I settled for? That's not a career question. It's an existential one wearing a LinkedIn outfit. And it doesn't have a five-step answer, no matter how many career coaches tell you it does.",
+        confidence: 68,
       },
       analysis: {
         thoughts: [
-          "Identifying which skills compound over time vs. which depreciate...",
-          "Mapping optionality: which choices open doors vs. close them...",
-          "Separating reversible decisions from irreversible ones...",
+          "Mapping what you actually do with unstructured time vs. what you say you'd do 'if only'...",
+          "Checking whether 'I don't know what I want' is true or just safer than admitting what you want...",
+          "Tracing who taught you what a 'good career' looks like and whether they were happy...",
         ],
-        insight: "The question isn't 'what should I do next?' -- it's 'what kind of problems do I want to get better at solving?' The role is temporary. The capability compounds.",
-        confidence: 83,
+        insight: "Here's a test that's annoyingly accurate: look at what you do when nobody's evaluating you. Not what you say you'd do. What you actually did last Saturday. Last month's browser history. The things you explain to people at parties with a little too much energy. That's the signal. Everything else is the story you're telling to make the signal socially acceptable or economically rational.",
+        confidence: 74,
       },
       challenge: {
         thoughts: [
-          "Testing for status quo bias: is staying actually a choice or just inertia?...",
-          "Examining the 'golden handcuffs' pattern: comfort masking slow decline...",
-          "Checking: are you optimizing for peak experience or sustainable trajectory?...",
+          "Testing whether 'I need more information before I decide' is actually 'I need more time before I'm brave enough'...",
+          "Examining the cost of staying, not just the risk of leaving. Inaction has a price too, it's just quieter...",
+          "Checking: are you afraid of failing, or afraid of succeeding at something that would prove the last five years were optional?...",
         ],
-        insight: "The riskiest career move is usually the one that feels safest. Staying in a role that's comfortable but not developing you is accumulating invisible debt against your future self.",
-        confidence: 76,
+        insight: "The fear isn't about the new thing. It's about what choosing the new thing says about the old thing. If you leave and thrive, it means you could have left three years ago. That retroactive regret is the real monster under the bed. So you stay, not because staying is good, but because staying doesn't require you to grieve the time you already spent. Sunk cost isn't just a fallacy. It's an identity protection mechanism.",
+        confidence: 61,
       },
       synthesis: {
         thoughts: [
-          "Integrating values, capabilities, and market reality...",
-          "Identifying the minimum viable experiment to test the next move...",
-          "Calibrating timeline expectations against actual transition evidence...",
+          "Holding two truths at once: you can be grateful for what you have AND know it's not enough...",
+          "Refusing to tell you to 'follow your passion' because passion is a symptom, not a compass...",
+          "Noting that the question itself is the answer -- people who are where they belong don't ask this...",
         ],
-        insight: "Don't decide yet. Run a 30-day experiment: spend 5 hours a week on the thing you think you want. If you protect that time fiercely, the decision is already made. If you keep finding reasons to skip it, that's your answer too.",
-        confidence: 80,
+        insight: "I'm not going to tell you what to do. But I will tell you this: the fact that you're asking is not neutral. Happy people don't wonder if they should be somewhere else. That doesn't mean leave tomorrow. It means stop pretending the wondering is just idle curiosity. It's not. It's a signal, and you've been treating it like noise because noise is easier to live with. You can keep doing that. But the signal doesn't get quieter. It gets more expensive.",
+        confidence: 70,
       },
     },
     socraticQuestions: [
-      "What would you do if you knew you couldn't fail? Now -- what would you do if you knew you'd fail but learn enormously?",
-      "When you imagine yourself five years from now in your current role, what's the feeling in your body?",
-      "Who do you admire professionally, and what specifically about their path resonates? The specific detail matters more than the general impression.",
+      "Finish this sentence without thinking: 'If I didn't have to worry about money or what people think, I would...' -- now look at what you said. Why aren't you doing a small version of that right now?",
+      "Who would be disappointed if you made the change you're considering? Are you living your life or managing their expectations? When did those become the same project?",
+      "You've been 'thinking about this for a while.' What's the longest you've thought about something before actually doing it? And at what point did thinking become the thing you do instead of the thing?",
     ],
   },
   "product": {
     layers: {
       context: {
         thoughts: [
-          "Distinguishing between user wants, user needs, and business objectives...",
-          "Mapping the problem space before jumping to solutions...",
-          "Checking whether we're building the right thing vs. building the thing right...",
+          "Noting you described the product before you described the person using it. That's diagnostic...",
+          "Checking whether 'what should we build' is masking 'what do I need to be true about my users'...",
+          "Mapping the gap between your roadmap and your users' actual pain -- those overlap less than you think...",
         ],
-        insight: "Most product decisions fail not because the solution was wrong, but because the problem was never properly defined. The feature request is a symptom. The unmet need is the cause.",
-        confidence: 88,
+        insight: "You're thinking about your product. Your users are not. They're thinking about their problem, and your product is -- at best -- something they tolerate on the way to solving it. That's not a failure. That's just reality. But it means every minute you spend making your product 'better' without watching someone actually struggle with the problem is a minute spent polishing a guess.",
+        confidence: 76,
       },
       analysis: {
         thoughts: [
-          "Tracing the user's actual workflow vs. the workflow we designed for...",
-          "Identifying where users create workarounds -- that's where the real needs live...",
-          "Separating 'nice to have' from 'blocking adoption'...",
+          "Tracing where users quit, curse, or build workarounds -- that's the actual product map...",
+          "Checking whether your metrics measure what you want to believe or what's actually happening...",
+          "Separating 'users want this' from 'users said this when we asked leading questions in a survey'...",
         ],
-        insight: "Follow the workarounds. Every time a user exports to a spreadsheet, uses a sticky note, or builds a manual process -- that's a product gap screaming at you through behavior, not words.",
-        confidence: 84,
+        insight: "Your users are lying to you and it's not their fault. When you ask people what they want, they tell you a better version of what they already have. Nobody asked for the iPhone. They asked for a better Blackberry keyboard. The workarounds your users build when they think nobody's watching are worth more than a thousand survey responses. Behavior is the only honest product research.",
+        confidence: 81,
       },
       challenge: {
         thoughts: [
-          "Testing for builder's bias: are we solving this because users need it or because we want to build it?...",
-          "Examining the opportunity cost: what are we NOT building while we build this?...",
-          "Checking for premature scaling: does this need to be a platform or just a tool?...",
+          "Testing: are you building this feature because users need it, or because your competitor has it and you're scared?...",
+          "Examining whether your product vision is a hypothesis or an emotional attachment you're protecting with data...",
+          "Checking if 'our users love us' means they love you or they just haven't found the alternative yet...",
         ],
-        insight: "The most dangerous product instinct is 'make it a platform.' Platforms emerge from successful tools. Tools emerge from solved problems. Start with the problem.",
-        confidence: 79,
+        insight: "Here's the question that makes product people flinch: what if your product isn't as important as you think it is? What if users use it because switching costs are high, not because value is high? Loyalty and inertia look identical from the dashboard. The only way to tell the difference is to make it easy to leave and see who stays. Almost nobody runs that test, and the reason they don't is the reason they should.",
+        confidence: 58,
       },
       synthesis: {
         thoughts: [
-          "Defining the minimum scope that tests the core hypothesis...",
-          "Identifying the single metric that would tell us if this worked...",
-          "Mapping the fastest path to real user feedback...",
+          "Holding the tension: you need to believe in what you're building AND remain willing to be wrong about it...",
+          "Refusing to give you a feature recommendation because that would be me guessing about your users from here...",
+          "Noting that the best product instinct is the willingness to be embarrassed by your own assumptions...",
         ],
-        insight: "Ship the smallest thing that teaches you something. Not the smallest thing that impresses stakeholders. Those are almost never the same thing, and confusing them is how products die slowly.",
-        confidence: 82,
+        insight: "Stop adding features. Go sit with a user for an hour. Not a call. Not a survey. Sit next to them and shut up. Watch where they hesitate. Watch what they ignore. Watch what they do right after they close your app. That hour will be more uncomfortable and more useful than your entire product roadmap, and the reason you haven't done it yet is the same reason you need to.",
+        confidence: 74,
       },
     },
     socraticQuestions: [
-      "If you could only solve one problem for your users this quarter, which one would make them tell a colleague about your product?",
-      "What are your users doing right before and right after they use your product? The edges of the workflow often matter more than the center.",
-      "What would happen if you shipped nothing for 90 days and just watched how people use what you've already built?",
+      "If your product disappeared tomorrow, what would users actually miss vs. what would they just replace with something else by Thursday? Be honest -- that gap is your real value prop.",
+      "When was the last time a user told you something about your product that genuinely surprised you? If it's been more than a month, you've stopped listening and started confirming.",
+      "You're building for the user you understand. What about the user who tried your product and left without telling you why? They're not in your data. They're in your blind spot. What would it take to go find them?",
     ],
   },
 };
@@ -483,10 +483,10 @@ export default function ThinkingPartner() {
   };
 
   const suggestedQueries = [
-    "My team keeps having the same argument and nothing changes",
-    "I'm building a product but I'm not sure I'm solving the right problem",
-    "Should I stay in my current role or make a career change?",
-    "How do I make better decisions under uncertainty?",
+    "Everyone on my team agrees we need to communicate better, but nothing changes",
+    "I've been thinking about leaving my job for two years but I haven't done it",
+    "We keep building features but I'm not sure anyone actually wants them",
+    "I know what I should do but I keep not doing it",
   ];
 
   return (
@@ -529,7 +529,7 @@ export default function ThinkingPartner() {
             Thinking Partner
           </h1>
           <p style={{ fontSize: 14, color: "#6b7280", margin: 0, lineHeight: 1.7, maxWidth: 560 }}>
-            Ask a question or describe a problem. Watch the system reason through it in visible cognitive layers, then engage with its Socratic follow-ups.
+            Describe what's stuck. The system won't fix it for you -- it'll show you what you're avoiding, challenge the story you're telling yourself, and ask the questions you've been dodging. It rewards honesty, tolerates mess, and refuses to collapse tension into a clean answer.
           </p>
         </div>
 
@@ -545,7 +545,7 @@ export default function ThinkingPartner() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="What's on your mind?"
+                  placeholder="What's stuck?"
                   style={{
                     flex: 1, background: "none", border: "none", outline: "none",
                     color: "#e2e8f0", fontSize: 15, padding: "12px 14px",
