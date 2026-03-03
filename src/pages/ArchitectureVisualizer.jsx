@@ -193,6 +193,7 @@ const tagColors = {
 export default function ArchitectureVisualizer() {
   const [selected, setSelected] = useState(null);
   const [hoveredTag, setHoveredTag] = useState(null);
+  const [hoveredNode, setHoveredNode] = useState(null);
 
   const allNodes = layers.flatMap((l) => l.nodes);
   const selectedNode = allNodes.find((n) => n.id === selected);
@@ -228,6 +229,7 @@ export default function ArchitectureVisualizer() {
         {Object.entries(tagColors).map(([tag, colors]) => (
           <button
             key={tag}
+            className="click-scale"
             onClick={() => setHoveredTag(hoveredTag === tag ? null : tag)}
             style={{
               padding: "4px 12px",
@@ -248,7 +250,7 @@ export default function ArchitectureVisualizer() {
         ))}
       </div>
 
-      <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", gap: 20, alignItems: "flex-start" }}>
+      <div className="responsive-stack" style={{ maxWidth: 900, margin: "0 auto", display: "flex", gap: 20, alignItems: "flex-start" }}>
         <div style={{ flex: 1 }}>
           {layers.map((layer) => (
             <div key={layer.id} style={{ marginBottom: 12 }}>
@@ -262,7 +264,7 @@ export default function ArchitectureVisualizer() {
               }}>
                 {layer.label}
               </div>
-              <div style={{
+              <div className={layer.nodes.length === 3 ? "responsive-grid-3" : "responsive-grid-2"} style={{
                 display: "grid",
                 gridTemplateColumns: `repeat(${layer.nodes.length}, 1fr)`,
                 gap: 8,
@@ -273,7 +275,10 @@ export default function ArchitectureVisualizer() {
                   return (
                     <button
                       key={node.id}
+                      className="click-scale"
                       onClick={() => setSelected(isSelected ? null : node.id)}
+                      onMouseEnter={() => highlighted && !isSelected && setHoveredNode(node.id)}
+                      onMouseLeave={() => setHoveredNode(null)}
                       style={{
                         background: isSelected ? layer.color : highlighted ? "#1a1a1f" : "#111114",
                         border: `1px solid ${isSelected ? layer.border : highlighted ? "#2d2d35" : "#1f1f24"}`,
@@ -283,7 +288,7 @@ export default function ArchitectureVisualizer() {
                         cursor: "pointer",
                         transition: "all 0.15s ease",
                         opacity: highlighted ? 1 : 0.3,
-                        boxShadow: isSelected ? `0 0 0 2px ${layer.accent}40, 0 4px 20px ${layer.accent}20` : "none",
+                        boxShadow: isSelected ? `0 0 0 2px ${layer.accent}40, 0 4px 20px ${layer.accent}20` : hoveredNode === node.id && highlighted ? `0 0 12px ${layer.accent}25` : "none",
                       }}
                     >
                       <div style={{
@@ -326,7 +331,7 @@ export default function ArchitectureVisualizer() {
           ))}
         </div>
 
-        <div style={{
+        <div className="responsive-sidebar-panel" style={{
           width: 280,
           flexShrink: 0,
           position: "sticky",

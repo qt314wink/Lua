@@ -324,16 +324,17 @@ function SchemaTab() {
   const [active, setActive] = useState("users");
   const table = tables.find((t) => t.name === active);
   return (
-    <div style={{ display: "flex", gap: 16 }}>
+    <div className="responsive-stack" style={{ display: "flex", gap: 16 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 6, width: 160, flexShrink: 0 }}>
         {tables.map((t) => (
-          <button key={t.name} onClick={() => setActive(t.name)} style={{
+          <button key={t.name} className="click-scale" onClick={() => setActive(t.name)} style={{
             background: active === t.name ? t.color + "22" : "#1a1a1f",
             border: `1px solid ${active === t.name ? t.color : "#2d2d35"}`,
             borderRadius: 8, padding: "10px 14px", textAlign: "left",
             cursor: "pointer", color: active === t.name ? t.color : "#9ca3af",
             fontFamily: "'DM Mono', monospace", fontSize: 12, fontWeight: 700,
             letterSpacing: 0.3, transition: "all 0.12s",
+            boxShadow: active === t.name ? `0 0 10px ${t.color}30` : "none",
           }}>
             {t.name}
           </button>
@@ -433,7 +434,7 @@ function CheckoutTab() {
               </div>
               <span style={{ fontSize: 11, color: "#4b5563", fontFamily: "'DM Mono', monospace" }}>code reference</span>
             </div>
-            <pre style={{ padding: 16, margin: 0, fontSize: 11, color: "#a5f3fc", overflowX: "auto", lineHeight: 1.7, fontFamily: "'DM Mono', monospace" }}>
+            <pre style={{ padding: 16, margin: 0, fontSize: 11, color: "#a5f3fc", overflowX: "auto", lineHeight: 1.7, fontFamily: "'DM Mono', monospace", maxWidth: "100%" }}>
               {step.code}
             </pre>
           </div>
@@ -461,11 +462,12 @@ function ScalingTab() {
   const ph = phases[active];
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 20 }}>
+      <div className="responsive-grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 20 }}>
         {phases.map((p, i) => (
-          <button key={i} onClick={() => setActive(i)} style={{
+          <button key={i} className="click-scale" onClick={() => setActive(i)} style={{
             padding: "12px 10px", borderRadius: 10, border: `1px solid ${active === i ? p.color : "#2d2d35"}`,
             background: active === i ? p.color + "18" : "#1a1a1f", cursor: "pointer", textAlign: "left", transition: "all 0.15s",
+            boxShadow: active === i ? `0 0 10px ${p.color}30` : "none",
           }}>
             <div style={{ fontSize: 10, color: p.color, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", marginBottom: 3, fontFamily: "'DM Mono', monospace" }}>{p.phase}</div>
             <div style={{ fontSize: 11, color: active === i ? "#e2e8f0" : "#6b7280", fontWeight: 600 }}>{p.title}</div>
@@ -476,7 +478,7 @@ function ScalingTab() {
 
       {ph && (
         <div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 18 }}>
+          <div className="responsive-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 18 }}>
             {[["Users", ph.users], ["Infrastructure", ph.infra], ["Est. Infra Cost", ph.monthlyCost]].map(([k, v]) => (
               <div key={k} style={{ background: "#111114", border: "1px solid #2d2d35", borderRadius: 8, padding: "12px 14px" }}>
                 <div style={{ fontSize: 10, color: "#4b5563", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 4 }}>{k}</div>
@@ -534,7 +536,7 @@ function SecurityTab() {
             const key = `${section.title}_${i}`;
             const done = checked[key];
             return (
-              <div key={i} onClick={() => toggle(key)} style={{
+              <div key={i} className="click-scale" onClick={() => toggle(key)} style={{
                 display: "flex", gap: 12, alignItems: "flex-start", padding: "10px 14px",
                 background: done ? "#0f1f0f" : "#111114", borderRadius: 8, marginBottom: 6, cursor: "pointer",
                 border: `1px solid ${done ? "#166534" : item.critical ? "#2d2d35" : "#1f1f24"}`,
@@ -577,15 +579,16 @@ export default function DeepDive() {
           <h1 style={{ fontSize: 22, fontWeight: 800, color: "#f9fafb", margin: 0, letterSpacing: -0.5 }}>Technical Reference</h1>
         </div>
 
-        <div style={{ display: "flex", gap: 4, marginBottom: 24, background: "#111114", padding: 4, borderRadius: 10, border: "1px solid #1f1f24" }}>
+        <div className="nav-scroll" style={{ display: "flex", gap: 4, marginBottom: 24, background: "#111114", padding: 4, borderRadius: 10, border: "1px solid #1f1f24" }}>
           {TABS.map((t) => (
-            <button key={t.id} onClick={() => setTab(t.id)} style={{
-              flex: 1, padding: "9px 8px", borderRadius: 7, border: "none",
+            <button key={t.id} className="click-scale" onClick={() => setTab(t.id)} style={{
+              flex: "0 0 auto", padding: "9px 14px", borderRadius: 7, border: "none",
               background: tab === t.id ? "#1e1e26" : "transparent",
               color: tab === t.id ? "#e2e8f0" : "#6b7280",
               fontFamily: "'DM Mono', monospace", fontSize: 11, cursor: "pointer",
               fontWeight: tab === t.id ? 700 : 400, transition: "all 0.12s",
-              boxShadow: tab === t.id ? "0 1px 4px #00000060" : "none",
+              boxShadow: tab === t.id ? "0 1px 4px #00000060, 0 0 12px rgba(99,102,241,0.15)" : "none",
+              whiteSpace: "nowrap",
             }}>
               {t.label}
             </button>

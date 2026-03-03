@@ -1,4 +1,5 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 
 const navItems = [
   { path: '/', label: 'Home' },
@@ -12,6 +13,15 @@ const navItems = [
 export default function Layout() {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 768px)');
+    setIsMobile(mql.matches);
+    const handler = (e) => setIsMobile(e.matches);
+    mql.addEventListener('change', handler);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -42,20 +52,23 @@ export default function Layout() {
             JT
           </NavLink>
 
-          <div style={{ display: 'flex', gap: 4 }}>
+          <div className="nav-scroll" style={{ display: 'flex', gap: 4 }}>
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
+                className="click-scale"
                 style={({ isActive }) => ({
-                  padding: '6px 14px',
+                  padding: isMobile ? '6px 10px' : '6px 14px',
                   borderRadius: 6,
-                  fontSize: 12,
+                  fontSize: isMobile ? 11 : 12,
                   fontWeight: isActive ? 600 : 400,
                   color: isActive ? '#f9fafb' : '#6b7280',
                   background: isActive ? '#1e1e26' : 'transparent',
+                  boxShadow: isActive ? '0 0 8px rgba(99,102,241,0.15)' : 'none',
                   transition: 'all 0.15s',
                   letterSpacing: 0.2,
+                  whiteSpace: 'nowrap',
                 })}
               >
                 {item.label}

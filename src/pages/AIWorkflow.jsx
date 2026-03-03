@@ -143,8 +143,8 @@ export default function AIWorkflow() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 20, alignItems: "flex-start" }}>
-          <div style={{ position: "sticky", top: 80 }}>
+        <div className="responsive-sidebar" style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 20, alignItems: "flex-start" }}>
+          <div className="responsive-sidebar-panel" style={{ position: "sticky", top: 80 }}>
             <div style={{ background: "#111114", borderRadius: 12, border: "1px solid #1f1f24", padding: 20, marginBottom: 16 }}>
               <div style={{ fontSize: 10, color: "#4b5563", letterSpacing: 2, textTransform: "uppercase", marginBottom: 14, fontWeight: 700 }}>
                 Layer 1: Input Classification
@@ -153,6 +153,7 @@ export default function AIWorkflow() {
                 {queryTypes.map((qt) => (
                   <button
                     key={qt.id}
+                    className="click-scale"
                     onClick={() => setSelectedType(qt.id)}
                     style={{
                       padding: "10px 14px",
@@ -162,6 +163,7 @@ export default function AIWorkflow() {
                       cursor: "pointer",
                       textAlign: "left",
                       transition: "all 0.15s",
+                      boxShadow: selectedType === qt.id ? `0 0 10px ${qt.color}20` : "none",
                     }}
                   >
                     <div style={{ fontSize: 12, fontWeight: 700, color: selectedType === qt.id ? qt.color : "#9ca3af", marginBottom: 2 }}>
@@ -190,6 +192,7 @@ export default function AIWorkflow() {
                     min="0"
                     max="100"
                     value={sliders[s.id]}
+                    className="click-scale"
                     onChange={(e) => updateSlider(s.id, e.target.value)}
                     style={{
                       width: "100%",
@@ -270,7 +273,7 @@ export default function AIWorkflow() {
               <div style={{ fontSize: 10, color: "#4b5563", letterSpacing: 2, textTransform: "uppercase", marginBottom: 16, fontWeight: 700 }}>
                 Layer 3: Output Quality Dashboard
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 16 }}>
+              <div className="responsive-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginBottom: 16 }}>
                 {[
                   { label: "Relevance", value: output.scores.relevance, color: output.scores.relevance > 90 ? "#10b981" : "#f59e0b" },
                   { label: "Clarity", value: output.scores.clarity, color: output.scores.clarity > 90 ? "#10b981" : "#f59e0b" },
@@ -286,7 +289,7 @@ export default function AIWorkflow() {
                 ))}
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+              <div className="responsive-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
                 <div style={{ background: "#0a0a0c", borderRadius: 8, padding: "12px 16px", border: "1px solid #1f1f24", textAlign: "center" }}>
                   <div style={{ fontSize: 20, fontWeight: 800, color: "#60a5fa", fontFamily: "'DM Mono', monospace" }}>{output.scores.sources}</div>
                   <div style={{ fontSize: 10, color: "#4b5563", marginTop: 4 }}>Sources Used</div>

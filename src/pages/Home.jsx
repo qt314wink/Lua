@@ -114,22 +114,24 @@ export default function Home() {
             <Link
               key={project.id}
               to={project.path}
+              className="card-interactive"
               style={{
                 display: 'block',
                 background: '#111114',
                 border: '1px solid #1f1f24',
                 borderRadius: 12,
                 padding: '28px 28px 24px',
-                transition: 'all 0.2s ease',
                 cursor: 'pointer',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = project.color + '60';
                 e.currentTarget.style.background = '#14141a';
+                e.currentTarget.style.boxShadow = `0 0 20px ${project.color}15, 0 0 6px ${project.color}10`;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = '#1f1f24';
                 e.currentTarget.style.background = '#111114';
+                e.currentTarget.style.boxShadow = 'none';
               }}
             >
               <div style={{

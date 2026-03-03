@@ -514,12 +514,12 @@ export default function ThinkingPartner() {
               Cognitive Architecture Demo
             </div>
             <button
+              className="click-scale"
               onClick={() => setSoundEnabled(!soundEnabled)}
               style={{
                 background: "none", border: "1px solid #2d2d35", borderRadius: 6,
                 padding: "4px 10px", fontSize: 11, color: soundEnabled ? "#9ca3af" : "#4b5563",
                 cursor: "pointer", fontFamily: "'DM Mono', monospace",
-                transition: "all 0.15s",
               }}
             >
               Sound {soundEnabled ? "On" : "Off"}
@@ -555,13 +555,14 @@ export default function ThinkingPartner() {
                 <button
                   type="submit"
                   disabled={!input.trim()}
+                  className="click-scale"
                   style={{
                     padding: "10px 24px", borderRadius: 8,
                     background: input.trim() ? "#6366f1" : "#1f1f24",
                     border: "none", color: input.trim() ? "#fff" : "#4b5563",
                     fontSize: 13, fontWeight: 700, cursor: input.trim() ? "pointer" : "default",
-                    transition: "all 0.2s", fontFamily: "inherit",
-                    transform: input.trim() ? "scale(1)" : "scale(0.98)",
+                    fontFamily: "inherit",
+                    boxShadow: input.trim() ? "0 0 12px rgba(99,102,241,0.2)" : "none",
                   }}
                 >
                   Think
@@ -577,15 +578,16 @@ export default function ThinkingPartner() {
                 {suggestedQueries.map((q, i) => (
                   <button
                     key={i}
+                    className="click-scale"
                     onClick={() => { setInput(q); sound("tick"); }}
                     style={{
                       background: "#111114", border: "1px solid #1f1f24", borderRadius: 8,
-                      padding: "10px 14px", textAlign: "left", cursor: "pointer",
-                      color: "#9ca3af", fontSize: 13, transition: "all 0.15s",
+                      padding: "12px 14px", textAlign: "left", cursor: "pointer",
+                      color: "#9ca3af", fontSize: 13,
                       fontFamily: "inherit",
                     }}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#6366f180"; e.currentTarget.style.color = "#e2e8f0"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#1f1f24"; e.currentTarget.style.color = "#9ca3af"; }}
+                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#6366f180"; e.currentTarget.style.color = "#e2e8f0"; e.currentTarget.style.boxShadow = "0 0 12px rgba(99,102,241,0.12)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#1f1f24"; e.currentTarget.style.color = "#9ca3af"; e.currentTarget.style.boxShadow = "none"; }}
                   >
                     {q}
                   </button>
@@ -600,7 +602,7 @@ export default function ThinkingPartner() {
               <div style={{ fontSize: 10, color: "#4b5563", letterSpacing: 2, textTransform: "uppercase", marginBottom: 14, fontWeight: 700 }}>
                 How It Works
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+              <div className="responsive-grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
                 {cognitiveLayerOrder.map((id) => {
                   const meta = cognitiveLayerMeta[id];
                   return (
@@ -634,10 +636,10 @@ export default function ThinkingPartner() {
                 <div style={{ fontSize: 10, color: "#4b5563", letterSpacing: 1, marginBottom: 4 }}>YOUR QUESTION</div>
                 <div style={{ fontSize: 14, color: "#e2e8f0", fontWeight: 600 }}>{query}</div>
               </div>
-              <button onClick={handleReset} style={{
+              <button onClick={handleReset} className="click-scale" style={{
                 background: "none", border: "1px solid #2d2d35", borderRadius: 6,
                 padding: "6px 14px", color: "#6b7280", fontSize: 11, cursor: "pointer",
-                fontFamily: "'DM Mono', monospace", transition: "all 0.15s",
+                fontFamily: "'DM Mono', monospace",
               }}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#6b728080"; e.currentTarget.style.color = "#9ca3af"; }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = "#2d2d35"; e.currentTarget.style.color = "#6b7280"; }}
@@ -646,7 +648,7 @@ export default function ThinkingPartner() {
               </button>
             </div>
 
-            <div style={{
+            <div className="nav-scroll" style={{
               display: "flex", gap: 6, marginBottom: 16,
               background: "#111114", borderRadius: 10, padding: 4, border: "1px solid #1f1f24",
             }}>
@@ -805,7 +807,7 @@ export default function ThinkingPartner() {
                     {scenario.socraticQuestions.map((q, i) => (
                       <button
                         key={i}
-                        className="fade-slide-in"
+                        className="fade-slide-in click-scale"
                         style={{
                           background: "#0a0a0c",
                           border: "1px solid #1f1f24",
@@ -816,7 +818,6 @@ export default function ThinkingPartner() {
                           color: "#d1d5db",
                           fontSize: 13,
                           lineHeight: 1.7,
-                          transition: "all 0.2s",
                           fontFamily: "inherit",
                           animationDelay: `${i * 0.15}s`,
                           animationFillMode: "backwards",
@@ -826,11 +827,13 @@ export default function ThinkingPartner() {
                           e.currentTarget.style.borderColor = "#ec489960";
                           e.currentTarget.style.background = "#ec489908";
                           e.currentTarget.style.transform = "translateX(4px)";
+                          e.currentTarget.style.boxShadow = "0 0 12px rgba(236,72,153,0.15)";
                         }}
                         onMouseLeave={(e) => {
                           e.currentTarget.style.borderColor = "#1f1f24";
                           e.currentTarget.style.background = "#0a0a0c";
                           e.currentTarget.style.transform = "translateX(0)";
+                          e.currentTarget.style.boxShadow = "none";
                         }}
                       >
                         <span style={{ color: "#ec4899", marginRight: 8, fontWeight: 700 }}>{i + 1}.</span>
@@ -846,11 +849,12 @@ export default function ThinkingPartner() {
                     <span style={{ fontSize: 11, color: "#374151" }}>
                       Click a question to explore further, or ask something new
                     </span>
-                    <button onClick={handleReset} style={{
+                    <button onClick={handleReset} className="click-scale" style={{
                       background: "#6366f1", border: "none", borderRadius: 6,
                       padding: "8px 16px", color: "#fff", fontSize: 12,
-                      fontWeight: 700, cursor: "pointer", transition: "all 0.15s",
+                      fontWeight: 700, cursor: "pointer",
                       fontFamily: "inherit",
+                      boxShadow: "0 0 12px rgba(99,102,241,0.2)",
                     }}
                     onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.03)"}
                     onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}

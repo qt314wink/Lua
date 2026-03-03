@@ -6,7 +6,9 @@ A portfolio website showcasing AI + UX systems design work. Built with React + V
 ## Architecture
 - **Framework**: React 19 + Vite 7
 - **Routing**: react-router-dom with HashRouter
-- **Styling**: Inline styles with consistent dark theme
+- **Styling**: Inline styles + CSS utility classes with consistent dark theme
+- **Responsive**: Mobile-first with CSS media queries (768px, 480px breakpoints)
+- **Interactions**: CSS utility classes (click-scale, glow-hover, card-interactive, nav-scroll) for sub-100ms feedback
 - **Port**: 5000 (Vite dev server)
 
 ## Pages
