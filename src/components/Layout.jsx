@@ -77,7 +77,7 @@ export default function Layout() {
           color: '#374151',
           letterSpacing: 0.5,
         }}>
-          Jennipher Leinberger - AI + UX Systems Design
+          Jennipher Troup - AI + UX Systems Design
         </footer>
       )}
     </div>

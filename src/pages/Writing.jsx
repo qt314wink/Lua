@@ -40,7 +40,7 @@ export default function Writing() {
         color: '#4b5563',
         marginBottom: 40,
       }}>
-        Jennipher Leinberger &middot; AI Systems Design &middot; 2025
+        Jennipher Troup &middot; AI Systems Design &middot; 2025
       </p>
 
       <article style={{
@@ -246,7 +246,7 @@ export default function Writing() {
           color: '#4b5563',
           fontStyle: 'italic',
         }}>
-          Jennipher Leinberger is an AI Systems Designer specializing in interaction design for constrained intelligence systems, behavioral architectures, and governance frameworks.
+          Jennipher Troup is an AI Systems Designer specializing in interaction design for constrained intelligence systems, behavioral architectures, and governance frameworks.
         </div>
       </article>
     </div>

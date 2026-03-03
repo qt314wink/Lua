@@ -64,7 +64,7 @@ export default function Home() {
           letterSpacing: -1,
           marginBottom: 20,
         }}>
-          Jennipher Leinberger
+          Jennipher Troup
         </h1>
         <p style={{
           fontSize: 18,
@@ -188,7 +188,7 @@ export default function Home() {
           AI + UX Systems Design | Narrative-Driven Product & Decision Frameworks
         </p>
         <p style={{ fontSize: 11, color: '#374151' }}>
-          Jennipher Leinberger
+          Jennipher Troup
         </p>
       </footer>
     </div>

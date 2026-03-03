@@ -1,4 +1,4 @@
-# Portfolio Hub - Jennipher Leinberger
+# Portfolio Hub - Jennipher Troup
 
 ## Overview
 A portfolio website showcasing AI + UX systems design work. Built with React + Vite, featuring interactive prototypes and written work.
